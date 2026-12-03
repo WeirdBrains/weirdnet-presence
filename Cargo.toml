@@ -1,6 +1,6 @@
 [package]
 name = "weirdnet-presence"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 description = "A presence directory for Weirdnet: signed, short-lived presence records, a paged online list, abuse controls (signature, ban list, rate limit) and a client, served over weirdnet-service. Records live in memory only."
