@@ -130,6 +130,12 @@ impl Signed {
         Ok(Signed { rec, sig })
     }
 
+    /// The publisher's peer id as text (what an operator sees in logs and abuse reports), or
+    /// `None` if the key does not decode.
+    pub fn peer_id(&self) -> Option<String> {
+        PublicKey::try_decode_protobuf(&self.rec.key).ok().map(|pk| pk.to_peer_id().to_string())
+    }
+
     /// Whether the signature is the key's signature over the record, and the layout is one this
     /// crate knows.
     pub fn verify(&self) -> bool {

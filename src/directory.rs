@@ -98,6 +98,7 @@ impl Refusal {
 struct Inner {
     recs: BTreeMap<(String, Vec<u8>), Signed>,
     bans: HashSet<Vec<u8>>,
+    peer_bans: HashSet<String>,
     hits: HashMap<Vec<u8>, VecDeque<i64>>,
     last_sweep: i64,
     accepted: u64,
@@ -139,10 +140,27 @@ impl Directory {
         self.lock().bans.remove(key);
     }
 
+    /// [`Directory::ban`] by peer id as text, the form an operator has from a log or an abuse
+    /// report.
+    pub fn ban_peer(&self, peer_id: &str) {
+        let mut i = self.lock();
+        i.peer_bans.insert(peer_id.to_string());
+        let gone: Vec<Vec<u8>> = i.recs.values().filter(|s| s.peer_id().as_deref() == Some(peer_id)).map(|s| s.rec.key.clone()).collect();
+        i.recs.retain(|(_, k), _| !gone.contains(k));
+        for k in gone {
+            i.hits.remove(&k);
+        }
+    }
+
+    /// Take a peer id off the ban list.
+    pub fn unban_peer(&self, peer_id: &str) {
+        self.lock().peer_bans.remove(peer_id);
+    }
+
     /// Counters.
     pub fn stats(&self) -> Stats {
         let i = self.lock();
-        Stats { records: i.recs.len(), accepted: i.accepted, refused: i.refused, banned: i.bans.len() }
+        Stats { records: i.recs.len(), accepted: i.accepted, refused: i.refused, banned: i.bans.len() + i.peer_bans.len() }
     }
 
     fn sweep(&self, i: &mut Inner, now: i64, force: bool) {
@@ -185,7 +203,7 @@ impl Directory {
             return Err(Refusal::BadSignature);
         }
         let mut i = self.lock();
-        if i.bans.contains(&r.key) {
+        if i.bans.contains(&r.key) || (!i.peer_bans.is_empty() && s.peer_id().is_some_and(|p| i.peer_bans.contains(&p))) {
             return Err(Refusal::Banned);
         }
         let hits = i.hits.entry(r.key.clone()).or_default();
@@ -326,6 +344,20 @@ mod tests {
         assert!(!listed(&d, "app", &b, T0));
         assert_eq!(d.publish_at(rec(&b, "app", 2, T0, 60_000, false), T0), Err(Refusal::Banned));
         d.unban(&b.public().encode_protobuf());
+        d.publish_at(rec(&b, "app", 3, T0, 60_000, false), T0).unwrap();
+    }
+
+    #[test]
+    fn a_peer_id_ban_refuses_and_removes() {
+        let d = Directory::new(Config::default());
+        let b = Keypair::generate_ed25519();
+        let pid = b.public().to_peer_id().to_string();
+        d.publish_at(rec(&b, "app", 1, T0, 60_000, false), T0).unwrap();
+        d.ban_peer(&pid);
+        assert!(!listed(&d, "app", &b, T0));
+        assert_eq!(d.publish_at(rec(&b, "app", 2, T0, 60_000, false), T0), Err(Refusal::Banned));
+        assert_eq!(d.stats().banned, 1);
+        d.unban_peer(&pid);
         d.publish_at(rec(&b, "app", 3, T0, 60_000, false), T0).unwrap();
     }
 

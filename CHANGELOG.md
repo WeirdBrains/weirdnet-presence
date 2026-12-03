@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `Directory::ban_peer` and `unban_peer`: ban by peer id as text, and `Signed::peer_id`.
+
 ## [0.1.0] - 2026-12-02
 
 ### Added
