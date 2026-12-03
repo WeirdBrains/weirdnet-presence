@@ -1,5 +1,12 @@
 # Handoff
 
+
+## 2026-12-02: released 0.1.0
+
+- Tag [v0.1.0](https://github.com/WeirdBrains/weirdnet-presence/releases/tag/v0.1.0), published to [crates.io](https://crates.io/crates/weirdnet-presence/0.1.0) (release commit 1bc40c3, cut on green CI of 5bf5137). docs.rs builds [0.1.0](https://docs.rs/weirdnet-presence/0.1.0) from the upload.
+- The crate package leaves out `tests/loopback.rs` (cargo's own notice); it runs in this repo's CI.
+- Next: the relay's `[presence]` section.
+
 Running log for [weirdnet-presence](https://github.com/WeirdBrains/weirdnet-presence), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
 ## 2026-12-02: the crate
