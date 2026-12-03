@@ -1,0 +1,30 @@
+[package]
+name = "weirdnet-presence"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "A presence directory for Weirdnet: signed, short-lived presence records, a paged online list, abuse controls (signature, ban list, rate limit) and a client, served over weirdnet-service. Records live in memory only."
+authors = ["Weird Brains LLC"]
+license = "BSD-3-Clause"
+repository = "https://github.com/WeirdBrains/weirdnet-presence"
+documentation = "https://docs.rs/weirdnet-presence"
+readme = "README.md"
+keywords = ["presence", "directory", "p2p", "weirdnet"]
+categories = ["network-programming"]
+include = ["src/**", "examples/**", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+
+[dependencies]
+weirdnet-net = "0.8.2"
+weirdnet-service = "0.1"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
