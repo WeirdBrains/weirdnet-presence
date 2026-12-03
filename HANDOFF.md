@@ -1,3 +1,11 @@
 # Handoff
 
 Running log for [weirdnet-presence](https://github.com/WeirdBrains/weirdnet-presence), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
+
+## 2026-12-02: the crate
+
+- Added the presence directory: signed records over a fixed binary layout, the `Directory` (in memory, paged, sweep of expired records, checks in the order size, time, signature, ban list, rate limit, `seq`), the `weirdnet-service` service at `/weirdnet/presence` version 1, and the client (`open_session`, `publish`, `list`). Commit [3f59d59](https://github.com/WeirdBrains/weirdnet-presence/commit/3f59d59); hosted CI green on it.
+- Checks run: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` (12 unit tests, one loopback test with real nodes over TCP on 127.0.0.1), `cargo doc` with warnings denied.
+- Not tested: many publishers at load, a directory behind a relay, an identity banned while a session is open.
+- Depends on `weirdnet-net` 0.8.2 or later so the relay, which pins 0.8.2, can use it.
+- Next: wire it into weirdnet-relay as an optional `[presence]` section, off by default, with a `ban-identity` command.
