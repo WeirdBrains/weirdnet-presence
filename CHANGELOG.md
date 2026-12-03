@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
 ### Added
 
 - `Record` and `Signed`: a presence record (app tag, identity key, name, Online / Away / Busy, `seq`, issue and expiry times, a withdrawn tombstone) signed over a fixed binary layout (`Record::signing_bytes`), so the signature does not depend on the wire codec.
