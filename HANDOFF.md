@@ -2,6 +2,11 @@
 
 Running log for [weirdnet-presence](https://github.com/WeirdBrains/weirdnet-presence), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-02: released 0.1.1
+
+- Tag [v0.1.1](https://github.com/WeirdBrains/weirdnet-presence/releases/tag/v0.1.1), on [crates.io](https://crates.io/crates/weirdnet-presence/0.1.1), cut on green CI of 4fae6a5.
+- Next: the relay uses it.
+
 ## 2026-12-02: ban by peer id
 
 - Added `Directory::ban_peer` / `unban_peer` and `Signed::peer_id`, so an operator can ban from a peer id in a log. 13 unit tests and the loopback test pass; fmt, clippy and doc clean. Needed by the relay's `ban-identity` command.
