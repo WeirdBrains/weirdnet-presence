@@ -2,6 +2,13 @@
 
 Running log for [weirdnet-presence](https://github.com/WeirdBrains/weirdnet-presence), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-14: v0.2.0 released
+
+- What changed: released v0.2.0 with the release tool from [4d64215](https://github.com/WeirdBrains/weirdnet-presence/commit/4d64215ef3cb6944431e3fc4acefb71d302294cb): release commit [d14707d](https://github.com/WeirdBrains/weirdnet-presence/commit/d14707d9923ba2537ab051118f26f52ce21c8d5f), tag [v0.2.0](https://github.com/WeirdBrains/weirdnet-presence/releases/tag/v0.2.0), on [crates.io](https://crates.io/crates/weirdnet-presence/0.2.0) and [docs.rs](https://docs.rs/weirdnet-presence/0.2.0).
+- Checks run: the release tool checks before the commit; CI on the release commit passed (CI run 49364831601).
+- Not tested: live networks and devices.
+- What's left and next: nothing for this release; the Weirdnet site lists v0.2.0.
+
 ## 2026-12-14: weirdnet-net 0.9 (release 0.2.0)
 
 - What changed: weirdnet-net 0.8.2 → 0.9.0 and weirdnet-service 0.1 → 0.2.0; no code changes were needed. Commit: the one that adds this entry.
